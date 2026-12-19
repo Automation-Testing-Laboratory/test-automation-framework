@@ -48,6 +48,7 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 - Turn off a lint rule without approval from a maintainer.
 - Copy code, selectors, or data from an employer's project.
 - Store a token or password in the repository.
+- Leave an issue on the board without Status, Area, Test type, or Priority.
 - Push, or change repository settings, without permission from a maintainer.
 
 ## Before a commit

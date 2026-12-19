@@ -15,9 +15,9 @@ When a skill says "publish to the issue tracker", do both steps:
    - Add `--parent <n>` if the issue belongs to a parent issue.
    - Add `--blocked-by <n>,<n>` if other issues must close first. Create those issues first.
 
-2. Add the issue to the board and set Status, Area, Test type, and Priority. Use the commands in [board.md](../handbook/board.md#commands).
+2. Add the issue to the board and set Status, Area, Test type, and Priority. Use the commands in [board.md](../handbook/board.md#commands). The board also adds new issues automatically. Run `item-add` anyway, so the fields can be set right away.
 
-The issue is published when all four fields have a value.
+The issue is published when all four fields have a value. If `gh` reports a missing `project` scope, stop and ask a person to run `gh auth refresh -s project`.
 
 ## Read and change an issue
 
@@ -26,7 +26,12 @@ The issue is published when all four fields have a value.
 - **Comment:** `gh issue comment <n> --body-file <file>`
 - **Change labels:** `gh issue edit <n> --add-label "<label>" --remove-label "<label>"`
 - **Add a parent or a blocker later:** `gh issue edit <n> --parent <n>` or `--add-blocked-by <n>`
-- **Close as `wontfix`:** `gh issue close <n> --reason "not planned" --comment "<why>"`
+- **Close as `wontfix`:** replace the current triage label, then close the issue:
+
+  ```bash
+  gh issue edit <n> --add-label wontfix --remove-label "<current label>"
+  gh issue close <n> --reason "not planned" --comment "<why>"
+  ```
 
 ## Link a pull request
 
