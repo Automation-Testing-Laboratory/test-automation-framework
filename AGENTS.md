@@ -53,3 +53,17 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 ## Before a commit
 
 `npm run check` must pass. Use Conventional Commits.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues, through the `gh` CLI. Read `docs/agents/issue-tracker.md` before you create, change, or close an issue, or link a pull request to one.
+
+### Triage labels
+
+The five default label names. Read `docs/agents/triage-labels.md` before you add or remove a label.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. Read `docs/agents/domain.md` before you explore the code or name a concept.
