@@ -1,3 +1,13 @@
-# Personal notes and instructions
+# Personal notes, instructions, and tools
 docs/local/
 CLAUDE.local.md
+.serena/
+*.stackdump
+.claude/worktrees/
+
+# Dependencies and test output
+node_modules/
+allure-results/
+allure-report/
+reports/
+history.jsonl

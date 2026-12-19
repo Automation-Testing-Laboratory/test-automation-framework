@@ -1,0 +1,55 @@
+# Rules for AI agents
+
+These rules apply to every agent and every person who changes this repository. Use the terms in `GLOSSARY.md`. Decisions are in `docs/adr/`. Work is tracked on the board described in `docs/handbook/board.md`.
+
+## Commands
+
+| Command                             | Purpose                                                       |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `npm run check`                     | All quality gates: lint, formatting, types, and feature files |
+| `npm run fix`                       | Fix lint and formatting problems                              |
+| `npm test`                          | Run every scenario                                            |
+| `npm run test:smoke`                | Run the `@smoke` scenarios                                    |
+| `npm test -- --tags "@id:AUTH-001"` | Run one scenario by its ID                                    |
+| `npm run report`                    | Build the Allure report in `allure-report/`                   |
+
+Exit code 0 means passed. Any other code means failed. The tests need the application: `docker compose up -d --wait`.
+
+## Layers
+
+| Folder          | Owns                                            | Must not contain         |
+| --------------- | ----------------------------------------------- | ------------------------ |
+| `features/`     | Business behaviour in Gherkin                   | Buttons, selectors, URLs |
+| `src/steps/`    | Assertions, calls to flows and pages            | Locators, test data      |
+| `src/flows/`    | Actions that cross pages                        | Locators, assertions     |
+| `src/pages/`    | Locators and actions of one page                | Business assertions      |
+| `src/fixtures/` | Test data, validated with Zod                   | Logic                    |
+| `src/support/`  | Browser lifecycle, network rules, configuration | Business rules           |
+
+- Change a locator only in `src/pages/`. ESLint enforces this for steps and flows.
+- Prefer `getByTestId`, then `getByRole`. Use CSS only when neither is available.
+- Add an abstraction only when two callers need it. `src/flows/` does not exist until then.
+
+## Scenarios
+
+- Each scenario has exactly one suite tag, one feature tag, and one ID tag, for example `@smoke @auth @id:AUTH-001`.
+- A scenario ID never changes, even when the title changes.
+- Each scenario must run alone and in any order.
+
+## Code
+
+- Write a step or hook that uses `this` as an `async function`, not an arrow function.
+- Wait for a condition. Never use `waitForTimeout` or a sleep.
+- Check a rule that must fail the scenario in `AfterStep`, not only in `After`. Allure shows a scenario as passed when only an `After` hook fails.
+
+## Do not
+
+- Weaken an assertion, add a retry, or skip a scenario to get a green run. Find the cause.
+- Turn off a lint rule without approval from a maintainer.
+- Copy code, selectors, or data from an employer's project.
+- Store a token or password in the repository.
+- Push, or change repository settings, without permission from a maintainer.
+
+## Before a commit
+
+`npm run check` must pass. Use Conventional Commits.

@@ -6,13 +6,13 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 
 ## Columns (field Status)
 
-| Column | Means | Who moves it |
-|---|---|---|
-| Todo | Not started | whoever creates the issue |
-| In progress | Someone is working on it | the person or agent that starts it |
-| Review | A pull request is open | built-in workflow (pull request linked with `Closes #<n>`); the author, for `Refs #<n>` |
-| Needs check | Merged, issue still open, waiting for a real-world check (label `needs-verification`) | the author, when the pull request merges |
-| Done | Closed | built-in workflow (item closed) |
+| Column      | Means                                                                                 | Who moves it                                                                            |
+| ----------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Todo        | Not started                                                                           | whoever creates the issue                                                               |
+| In progress | Someone is working on it                                                              | the person or agent that starts it                                                      |
+| Review      | A pull request is open                                                                | built-in workflow (pull request linked with `Closes #<n>`); the author, for `Refs #<n>` |
+| Needs check | Merged, issue still open, waiting for a real-world check (label `needs-verification`) | the author, when the pull request merges                                                |
+| Done        | Closed                                                                                | built-in workflow (item closed)                                                         |
 
 ## Fields
 
@@ -23,14 +23,14 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 
 ## Labels
 
-| Label | Means |
-|---|---|
-| `needs-triage` | Drafted, not yet agreed. Confirm the scope, then replace with a `ready-for-*` label |
-| `needs-info` | Waiting on the reporter |
-| `ready-for-human` | Specified, a person does the work |
-| `ready-for-agent` | Fully specified, an agent can do it without questions |
-| `needs-verification` | Merged, waiting for a real-world check. Never together with `ready-for-agent` |
-| `wontfix` | Will not be done. Close the issue as not planned |
+| Label                | Means                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `needs-triage`       | Drafted, not yet agreed. Confirm the scope, then replace with a `ready-for-*` label |
+| `needs-info`         | Waiting on the reporter                                                             |
+| `ready-for-human`    | Specified, a person does the work                                                   |
+| `ready-for-agent`    | Fully specified, an agent can do it without questions                               |
+| `needs-verification` | Merged, waiting for a real-world check. Never together with `ready-for-agent`       |
+| `wontfix`            | Will not be done. Close the issue as not planned                                    |
 
 ## Rules
 
@@ -47,14 +47,14 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 
 Create a view in the UI or with the [REST API](https://docs.github.com/en/rest/projects/views). Keep this table in step with the board.
 
-| View | Layout | Filter | Group / columns | Sort | For |
-|---|---|---|---|---|---|
-| **Board** | Board | `is:open` | columns by Status | Priority | What is where. Leftmost tab |
-| **Roadmap** | Table | `is:open` | group by Area | Priority | Picking the next issue |
-| **By test type** | Table | `is:open` | group by Test type | Priority | Progress per stack: web, mobile, API, performance |
-| **All** | Table | none | none | Priority | Everything, closed items included until archived |
-| **Audit** | Table | `is:open no:area` | none | — | Must stay empty: an issue added without Area |
-| **Audit test type** | Table | `is:open no:test-type` | none | — | Must stay empty: an issue added without Test type (filters cannot OR, so it is a second view) |
+| View                | Layout | Filter                 | Group / columns    | Sort     | For                                                                                           |
+| ------------------- | ------ | ---------------------- | ------------------ | -------- | --------------------------------------------------------------------------------------------- |
+| **Board**           | Board  | `is:open`              | columns by Status  | Priority | What is where. Leftmost tab                                                                   |
+| **Roadmap**         | Table  | `is:open`              | group by Area      | Priority | Picking the next issue                                                                        |
+| **By test type**    | Table  | `is:open`              | group by Test type | Priority | Progress per stack: web, mobile, API, performance                                             |
+| **All**             | Table  | none                   | none               | Priority | Everything, closed items included until archived                                              |
+| **Audit**           | Table  | `is:open no:area`      | none               | —        | Must stay empty: an issue added without Area                                                  |
+| **Audit test type** | Table  | `is:open no:test-type` | none               | —        | Must stay empty: an issue added without Test type (filters cannot OR, so it is a second view) |
 
 ## Commands
 
