@@ -6,4 +6,4 @@ The live site at saucedemo.com can change at any time, and a change there would 
 
 - We maintain our own Dockerfile. The upstream one uses Node 14 and has no start command, but the application needs Node 24.9.0 or later.
 - We do not see changes in the live application until we move the pinned commit.
-- The workflow builds the image once and shares it with every test job.
+- The CI workflow will build the image once and share it with every test job.
