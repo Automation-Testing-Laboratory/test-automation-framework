@@ -2,6 +2,7 @@
 docs/local/
 CLAUDE.local.md
 .serena/
+*.stackdump
 .claude/worktrees/
 
 # Dependencies and test output
