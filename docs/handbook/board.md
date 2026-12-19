@@ -17,7 +17,7 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 ## Fields
 
 - **Area** (single select): the part of the framework. `SUT`, `Framework`, `Scenarios`, `Network`, `Triage`, `CI`, `Docs`.
-- **Layer** (single select): the kind of test, so each stack can be filtered on its own. `Web (Playwright)`, `Mobile`, `API (functional)`, `Performance`, or `Shared` for work that serves every layer (CI tooling, docs). Mobile, API, and performance get their own tools; the tool is chosen in an ADR when the layer starts.
+- **Test type** (single select): the kind of test, so each stack can be filtered on its own. `Web (Playwright)`, `Mobile`, `API (functional)`, `Performance`, or `Shared` for work that serves every test type (CI tooling, docs). Mobile, API, and performance get their own tools; the tool is chosen in an ADR when that work starts. The options stay on the board before their work starts, so the plan is visible. Not called Layer, because layer means the code layers (`steps`, `flows`, `pages`).
 - **Priority** (single select): `Must` blocks a later stage or the merge gate, `Should` is core coverage, `Could` is the rest.
 - Built-in, not duplicated: **Assignees**, **Labels**, **Parent issue**, **Sub-issues progress**, **Linked pull requests**.
 
@@ -36,8 +36,8 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 
 - Issues only. Pull requests are not added; they show through **Linked pull requests** when the body says `Closes #<n>`.
 - If an issue needs a check after the merge, write `Refs #<n>` in the pull request, not `Closes #<n>`. `Closes` closes the issue on merge, the built-in workflow moves it to Done, and the `is:open` views hide it. Close the issue by hand after the check passes.
-- Every new issue is added to the board right after `gh issue create`, with Status, Area, Layer, and Priority set. No workflow sets Area, Layer, or Priority.
-- Area and Layer are independent: `Scenarios: checkout` is Area `Scenarios` with Layer `Web (Playwright)`, and its mobile counterpart keeps Area `Scenarios` with Layer `Mobile`.
+- Every new issue is added to the board right after `gh issue create`, with Status, Area, Test type, and Priority set. No workflow sets Area, Test type, or Priority.
+- Area and Test type are independent: `Scenarios: checkout` is Area `Scenarios` with Test type `Web (Playwright)`, and its mobile counterpart keeps Area `Scenarios` with Test type `Mobile`.
 - A stage is one parent issue. Its work is in sub-issues, and the parent closes when they are all closed.
 - **Issue titles:** `<Area>: <what changes>`, in English, for example `CI: smoke gate on pull requests`.
 - Pull request numbers and issue numbers share one sequence: `#1` is a pull request, `#2` is an issue.
@@ -50,10 +50,10 @@ Create a view in the UI or with the [REST API](https://docs.github.com/en/rest/p
 |---|---|---|---|---|---|
 | **Board** | Board | `is:open` | columns by Status | Priority | What is where. Leftmost tab |
 | **Roadmap** | Table | `is:open` | group by Area | Priority | Picking the next issue |
-| **By layer** | Table | `is:open` | group by Layer | Priority | Progress per stack: web, mobile, API, performance |
+| **By test type** | Table | `is:open` | group by Test type | Priority | Progress per stack: web, mobile, API, performance |
 | **All** | Table | none | none | Priority | Everything, closed items included until archived |
 | **Audit** | Table | `is:open no:area` | none | — | Must stay empty: an issue added without Area |
-| **Audit layer** | Table | `is:open no:layer` | none | — | Must stay empty: an issue added without Layer (filters cannot OR, so it is a second view) |
+| **Audit test type** | Table | `is:open no:test-type` | none | — | Must stay empty: an issue added without Test type (filters cannot OR, so it is a second view) |
 
 ## Commands
 
@@ -67,7 +67,7 @@ card=(1 --owner Automation-Testing-Laboratory \
 gh project item-add "${card[@]}"
 gh project item-edit "${card[@]}" --field Status --value Todo
 gh project item-edit "${card[@]}" --field Area --value "<area>"
-gh project item-edit "${card[@]}" --field Layer --value "<layer>"
+gh project item-edit "${card[@]}" --field "Test type" --value "<test type>"
 gh project item-edit "${card[@]}" --field Priority --value "<priority>"
 ```
 
@@ -79,7 +79,7 @@ Make an issue a sub-issue of a stage:
 gh issue edit <child> --parent <parent>
 ```
 
-Add or rename an option of Area, Layer, or Priority in the board settings, then update [Fields](#fields) in a pull request. If you use `updateProjectV2Field` instead, send every existing option with its `id`. An option sent without its `id` is replaced, and the items that hold it lose their value.
+Add or rename an option of Area, Test type, or Priority in the board settings, then update [Fields](#fields) in a pull request. If you use `updateProjectV2Field` instead, send every existing option with its `id`. An option sent without its `id` is replaced, and the items that hold it lose their value.
 
 Sweep for open issues missing from the board:
 
@@ -97,6 +97,6 @@ Built-in workflows cannot be configured through the API. Set once at the board �
 2. **Item reopened**: on, set Status = Todo.
 3. **Item closed**: on, set Status = Done.
 4. **Auto-add sub-issues to project**: leave on (default).
-5. **Auto-add to project**: on, this repository, filter `is:issue is:open`. Area, Layer, and Priority still need setting by hand.
+5. **Auto-add to project**: on, this repository, filter `is:issue is:open`. Area, Test type, and Priority still need setting by hand.
 6. **Auto-archive items**: on, filter `is:issue is:closed updated:<@today-30d`.
 7. Views: as listed in [Views](#views).
