@@ -42,6 +42,11 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 - Wait for a condition. Never use `waitForTimeout` or a sleep.
 - Check a rule that must fail the scenario in `AfterStep`, not only in `After`. Allure shows a scenario as passed when only an `After` hook fails.
 
+## Language
+
+- Write everything that you commit or post on GitHub in English: code, comments, scenarios, commit messages, issues, pull requests, and documents.
+- Use ASD-STE100 Simplified Technical English where possible, especially in comments and documents.
+
 ## Do not
 
 - Weaken an assertion, add a retry, or skip a scenario to get a green run. Find the cause.
