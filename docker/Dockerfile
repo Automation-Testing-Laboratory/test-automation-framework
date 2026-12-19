@@ -1,10 +1,10 @@
-# syntax=docker/dockerfile:1
-
 FROM node:24.24.0-alpine AS build
 # Pinned so that the application changes only when this line changes.
 ARG SUT_COMMIT=ffc18c02fd8c676509f036844e6d51efe84a2b40
 WORKDIR /app
-ADD https://github.com/saucelabs/sample-app-web.git#${SUT_COMMIT} .
+# ADD with a git URL would be shorter, but it fails without BuildKit.
+RUN wget -qO- https://codeload.github.com/saucelabs/sample-app-web/tar.gz/${SUT_COMMIT} \
+    | tar -xz --strip-components=1
 # Install scripts only set up git hooks and download browsers.
 RUN npm ci --ignore-scripts --no-audit --no-fund
 RUN npm run build
