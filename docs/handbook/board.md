@@ -10,7 +10,7 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 |---|---|---|
 | Todo | Not started | whoever creates the issue |
 | In progress | Someone is working on it | the person or agent that starts it |
-| Review | A pull request is open | the author, when the pull request opens |
+| Review | A pull request is open | built-in workflow (pull request linked with `Closes #<n>`); the author, for `Refs #<n>` |
 | Needs check | Merged, issue still open, waiting for a real-world check (label `needs-verification`) | the author, when the pull request merges |
 | Done | Closed | built-in workflow (item closed) |
 
@@ -35,7 +35,8 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 ## Rules
 
 - Issues only. Pull requests are not added; they show through **Linked pull requests** when the body says `Closes #<n>`.
-- If an issue needs a check after the merge, write `Refs #<n>` in the pull request, not `Closes #<n>`. `Closes` closes the issue on merge, the built-in workflow moves it to Done, and the `is:open` views hide it. Close the issue by hand after the check passes.
+- If an issue needs a check after the merge, write `Refs #<n>` in the pull request, not `Closes #<n>`. `Closes` closes the issue on merge, the built-in workflow moves it to Done, and the `is:open` views hide it. Close the issue by hand after the check passes. `Refs` does not link the pull request, so move the card to Review by hand.
+- Add `Closes #<n>` when the pull request is ready for review, not while it is a draft: linking it moves the card to Review.
 - Every new issue is added to the board right after `gh issue create`, with Status, Area, Test type, and Priority set. No workflow sets Area, Test type, or Priority.
 - Area and Test type are independent: `Scenarios: checkout` is Area `Scenarios` with Test type `Web (Playwright)`, and its mobile counterpart keeps Area `Scenarios` with Test type `Mobile`.
 - A stage is one parent issue. Its work is in sub-issues, and the parent closes when they are all closed.
@@ -96,7 +97,8 @@ Built-in workflows cannot be configured through the API. Set once at the board â
 1. **Item added to project**: on, set Status = Todo.
 2. **Item reopened**: on, set Status = Todo.
 3. **Item closed**: on, set Status = Done.
-4. **Auto-add sub-issues to project**: leave on (default).
-5. **Auto-add to project**: on, this repository, filter `is:issue is:open`. Area, Test type, and Priority still need setting by hand.
-6. **Auto-archive items**: on, filter `is:issue is:closed updated:<@today-30d`.
-7. Views: as listed in [Views](#views).
+4. **Pull request linked to issue**: on, set Status = Review.
+5. **Auto-add sub-issues to project**: leave on (default).
+6. **Auto-add to project**: on, this repository, filter `is:issue is:open`. Area, Test type, and Priority still need setting by hand.
+7. **Auto-archive items**: on, filter `is:issue is:closed updated:<@today-30d`.
+8. Views: as listed in [Views](#views).
