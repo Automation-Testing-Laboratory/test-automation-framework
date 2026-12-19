@@ -48,8 +48,23 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 - Turn off a lint rule without approval from a maintainer.
 - Copy code, selectors, or data from an employer's project.
 - Store a token or password in the repository.
+- Leave an issue on the board without Status, Area, Test type, or Priority.
 - Push, or change repository settings, without permission from a maintainer.
 
 ## Before a commit
 
 `npm run check` must pass. Use Conventional Commits.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues, through the `gh` CLI. Read `docs/agents/issue-tracker.md` before you create, change, or close an issue, or link a pull request to one.
+
+### Triage labels
+
+The five default label names. Read `docs/agents/triage-labels.md` before you add or remove a label.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. Read `docs/agents/domain.md` before you explore the code or name a concept.

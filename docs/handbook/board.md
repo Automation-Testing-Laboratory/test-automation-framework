@@ -32,6 +32,8 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 | `needs-verification` | Merged, waiting for a real-world check. Never together with `ready-for-agent`       |
 | `wontfix`            | Will not be done. Close the issue as not planned                                    |
 
+If you change a meaning here, change it in [triage-labels.md](../agents/triage-labels.md) too.
+
 ## Rules
 
 - Issues only. Pull requests are not added; they show through **Linked pull requests** when the body says `Closes #<n>`.
