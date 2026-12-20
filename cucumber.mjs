@@ -9,5 +9,6 @@ export default {
     resultsDir: "allure-results",
   },
   import: ["src/support/**/*.ts", "src/steps/**/*.ts"],
+  parallel: 2,
   paths: ["features/**/*.feature"],
 };
