@@ -45,7 +45,11 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 ## Language
 
 - Write everything that you commit or post on GitHub in English: code, comments, scenarios, commit messages, issues, pull requests, and documents.
-- Use ASD-STE100 Simplified Technical English where possible, especially in comments and documents.
+- Use ASD-STE100 Simplified Technical English where possible, especially in comments and documents:
+  - Keep sentences short: 20 words or fewer in procedures, 25 in descriptions.
+  - Use the active voice.
+  - Write one instruction in each sentence.
+  - Use the simple word: "use", not "utilize"; "get", not "retrieve".
 
 ## Do not
 
