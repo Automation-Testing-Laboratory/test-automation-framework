@@ -41,6 +41,9 @@ const failOnUnlistedHosts = (world: E2eWorld) => {
 };
 
 const attachEvidence = async ({ attach, context }: E2eWorld) => {
+  if (!context) {
+    return;
+  }
   const [page] = context.pages();
   if (page) {
     attach(await page.screenshot(), {
@@ -105,7 +108,8 @@ After(
         mediaType: "text/plain",
       });
     }
-    await this.context.close();
+    // The Before hook can fail before a context exists. Do not add a second error.
+    await this.context?.close();
     // Catches a request that the application sent after the last step.
     if (result?.status === Status.PASSED) {
       failOnUnlistedHosts(this);
