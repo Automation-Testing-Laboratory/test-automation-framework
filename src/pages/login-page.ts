@@ -9,6 +9,14 @@ export class LoginPage {
     this.page = page;
   }
 
+  get error() {
+    return this.page.getByTestId("error");
+  }
+
+  get loginButton() {
+    return this.page.getByTestId("login-button");
+  }
+
   async open() {
     await this.page.goto("/");
   }
@@ -16,6 +24,6 @@ export class LoginPage {
   async logIn({ username, password }: Credentials) {
     await this.page.getByTestId("username").fill(username);
     await this.page.getByTestId("password").fill(password);
-    await this.page.getByTestId("login-button").click();
+    await this.loginButton.click();
   }
 }
