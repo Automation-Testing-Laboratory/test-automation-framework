@@ -1,14 +1,12 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 export class InventoryPage {
+  readonly products: Locator;
   private readonly page: Page;
 
   constructor(page: Page) {
     this.page = page;
-  }
-
-  get products() {
-    return this.page.getByTestId("inventory-item");
+    this.products = page.getByTestId("inventory-item");
   }
 
   async open() {

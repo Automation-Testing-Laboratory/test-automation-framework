@@ -12,6 +12,10 @@ export default [
   ...typeAware,
   ...playwright,
   {
+    // It contradicts @typescript-eslint/member-ordering on private fields.
+    rules: { "unicorn/consistent-class-member-order": "off" },
+  },
+  {
     // Cucumber needs `this`, top-level registration, and a browser per worker.
     files: ["src/steps/**/*.ts", "src/support/**/*.ts"],
     rules: {

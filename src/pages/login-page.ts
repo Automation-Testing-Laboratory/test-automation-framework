@@ -1,20 +1,16 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import type { Credentials } from "../fixtures/users.ts";
 
 export class LoginPage {
+  readonly error: Locator;
+  readonly loginButton: Locator;
   private readonly page: Page;
 
   constructor(page: Page) {
     this.page = page;
-  }
-
-  get error() {
-    return this.page.getByTestId("error");
-  }
-
-  get loginButton() {
-    return this.page.getByTestId("login-button");
+    this.error = page.getByTestId("error");
+    this.loginButton = page.getByTestId("login-button");
   }
 
   async open() {
