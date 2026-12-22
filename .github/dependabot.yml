@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build
+    groups:
+      lint:
+        patterns:
+          - "@eslint/*"
+          - "@typescript-eslint/*"
+          - "eslint*"
+          - globals
+          - "postcss-*"
+          - prettier
+          - "stylelint*"
+          - ultracite
+      # Both packages must have the same version.
+      playwright:
+        patterns:
+          - "@playwright/test"
+          - playwright
+    # typescript-eslint does not support TypeScript 7.
+    ignore:
+      - dependency-name: typescript
+        versions: ["7.x"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
