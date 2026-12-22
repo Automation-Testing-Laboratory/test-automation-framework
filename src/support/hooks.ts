@@ -78,6 +78,8 @@ Before({ name: "Open a browser context" }, async function (this: E2eWorld) {
     // Requests from a service worker would bypass the route below.
     serviceWorkers: "block",
   });
+  // Set it now, so that the After hook closes the context if a later line fails.
+  this.context = context;
   context.setDefaultTimeout(actionTimeoutMs);
   await context.route(
     ({ host }) => host !== appHost,
