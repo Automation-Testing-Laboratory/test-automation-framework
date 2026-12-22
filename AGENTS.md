@@ -60,6 +60,16 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 - Leave an issue on the board without Status, Area, Test type, or Priority.
 - Push, or change repository settings, without permission from a maintainer.
 
+## Before you start an issue
+
+Do these steps before you change a file:
+
+1. Read the assignees of the issue. If another person is assigned, stop and ask.
+2. Assign the issue to the GitHub account of the person you work for: `gh issue edit <n> --add-assignee @me`.
+3. Move the card to In progress. Use the commands in `docs/handbook/board.md`.
+4. Create a branch from the latest `origin/main`: `git fetch origin && git switch --no-track -c <branch> origin/main`. If the command fails, stop and ask.
+5. Use one branch for each issue.
+
 ## Before a commit
 
 `npm run check` must pass. Use Conventional Commits.
