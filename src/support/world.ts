@@ -5,7 +5,7 @@ import { LoginPage } from "../pages/login-page.ts";
 import type { BrowserContext } from "@playwright/test";
 
 export class E2eWorld extends World {
-  context!: BrowserContext;
+  context?: BrowserContext;
   inventoryPage!: InventoryPage;
   loginPage!: LoginPage;
 
