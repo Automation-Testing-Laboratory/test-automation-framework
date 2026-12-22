@@ -70,7 +70,7 @@ BeforeAll(async () => {
   });
 });
 
-// Not a Before hook: Allure shows a scenario as skipped when a Before hook fails.
+// Opens the context on the first step. Allure shows a failed Before hook as skipped.
 BeforeStep(async function (this: E2eWorld) {
   if (this.context) {
     return;
