@@ -2,11 +2,11 @@ import type { Locator, Page } from "@playwright/test";
 
 // Whole cents, because decimal money is not exact in floating point.
 const toCents = (price: string) => {
-  const cents = Math.round(Number(price.replace("$", "")) * 100);
-  if (Number.isNaN(cents)) {
-    throw new TypeError(`Not a price: "${price}"`);
+  // Number("") is 0, so blank prices would look sorted.
+  if (!/^\$\d+(?:\.\d+)?$/u.test(price)) {
+    throw new Error(`Not a price: "${price}"`);
   }
-  return cents;
+  return Math.round(Number(price.slice(1)) * 100);
 };
 
 export class InventoryPage {
