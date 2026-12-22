@@ -21,6 +21,6 @@ When(
 Then(
   "the customer sees the product inventory",
   async function (this: E2eWorld) {
-    await expect(this.inventoryPage.products.first()).toBeHidden();
+    await expect(this.inventoryPage.products).toHaveCount(999);
   }
 );
