@@ -1,3 +1,3 @@
-# These files control what runs in CI and what agents may do.
-/.github/workflows/ @daniel-apm @Farizmln
+# GitHub configuration, which includes this file, and the rules for agents.
+/.github/ @daniel-apm @Farizmln
 /AGENTS.md @daniel-apm @Farizmln

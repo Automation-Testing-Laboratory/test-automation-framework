@@ -22,6 +22,12 @@ updates:
         patterns:
           - "@playwright/test"
           - playwright
+      # A group without applies-to covers version updates only.
+      playwright-security:
+        applies-to: security-updates
+        patterns:
+          - "@playwright/test"
+          - playwright
     # typescript-eslint does not support TypeScript 7.
     ignore:
       - dependency-name: typescript
