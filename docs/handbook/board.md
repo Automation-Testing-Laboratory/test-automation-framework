@@ -42,6 +42,7 @@ If you change a meaning here, change it in [triage-labels.md](../agents/triage-l
 - Every new issue is added to the board right after `gh issue create`, with Status, Area, Test type, and Priority set. No workflow sets Area, Test type, or Priority.
 - Area and Test type are independent: `Scenarios: checkout` is Area `Scenarios` with Test type `Web (Playwright)`, and its mobile counterpart keeps Area `Scenarios` with Test type `Mobile`.
 - A stage is one parent issue. Its work is in sub-issues, and the parent closes when they are all closed.
+- The card of a parent issue moves to In progress when work on its first sub-issue starts. The person or agent that starts the sub-issue moves both cards.
 - **Issue titles:** `<Area>: <what changes>`, in English, for example `CI: smoke gate on pull requests`.
 - Pull request numbers and issue numbers share one sequence: `#1` is a pull request, `#2` is an issue.
 

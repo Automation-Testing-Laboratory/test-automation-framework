@@ -1,6 +1,6 @@
 # Rules for AI agents
 
-These rules apply to every agent and every person who changes this repository. Use the terms in `GLOSSARY.md`. Decisions are in `docs/adr/`. Work is tracked on the board described in `docs/handbook/board.md`.
+These rules apply to every agent and every person who changes this repository. Use the terms in `GLOSSARY.md`. Decisions are in `docs/adr/`. Work is tracked on the board described in `docs/handbook/board.md`. The flow from an idea to a merged pull request is in `docs/handbook/issue-flow.md`.
 
 ## Commands
 
@@ -65,10 +65,16 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 Do these steps before you change a file:
 
 1. Read the assignees of the issue. If another person is assigned, stop and ask.
-2. Assign the issue to the GitHub account of the person you work for: `gh issue edit <n> --add-assignee @me`.
-3. Move the card to In progress. Use the commands in `docs/handbook/board.md`.
-4. Create a branch from the latest `origin/main`: `git fetch origin && git switch --no-track -c <branch> origin/main`. If the command fails, stop and ask.
-5. Use one branch for each issue.
+2. Check for open blockers. If the command prints an issue, stop and ask.
+
+   ```bash
+   gh issue view <n> --json blockedBy --jq '.blockedBy.nodes[] | select(.state == "OPEN") | "#\(.number) \(.title)"'
+   ```
+
+3. Assign the issue to the GitHub account of the person you work for: `gh issue edit <n> --add-assignee @me`.
+4. Move the card to In progress. If the issue has a parent in Todo, move the card of the parent too. Use the commands in `docs/handbook/board.md`.
+5. Create a branch from the latest `origin/main`: `git fetch origin && git switch --no-track -c <branch> origin/main`. If the command fails, stop and ask.
+6. Use one branch for each issue.
 
 ## Before a commit
 
