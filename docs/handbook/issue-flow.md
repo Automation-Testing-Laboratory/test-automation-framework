@@ -9,7 +9,7 @@ How work goes from an idea to a merged pull request. A **spec** is a parent issu
 | 3. Split the spec    | `/to-tickets`      | Sub-issues with acceptance criteria and blockers                     |
 | 4. Implement tickets | `/implement`       | One branch and one pull request for each ticket                      |
 
-A person starts these skills by typing their names. The skills are optional: a person can do the same steps by hand.
+The skills are required for every contributor and agent. They come from the `mattpocock-skills` plugin. Only a person can start them, by typing the command. An agent asks the person to type it, and does not do the step without the skill. A `ready-for-human` ticket does not need `/implement`.
 
 Small work can skip steps 1 and 2. If it fits in one pull request, publish one ticket without a parent.
 
