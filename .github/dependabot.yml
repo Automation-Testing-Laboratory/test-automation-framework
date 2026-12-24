@@ -28,10 +28,14 @@ updates:
         patterns:
           - "@playwright/test"
           - playwright
-    # typescript-eslint does not support TypeScript 7.
     ignore:
+      # typescript-eslint does not support TypeScript 7.
       - dependency-name: typescript
         versions: ["7.x"]
+      # The types must match the Node.js major version in .nvmrc.
+      # Newer types let TypeScript accept an API that does not exist at run time.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
