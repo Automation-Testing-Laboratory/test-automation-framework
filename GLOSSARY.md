@@ -1,6 +1,6 @@
 # Test Automation Framework
 
-The language used to describe what this repository tests, how scenarios are grouped, and how failures are sorted.
+The language used to describe what this repository tests, how scenarios are grouped, how failures are sorted, and how work is planned.
 
 ## Language
 
@@ -57,3 +57,13 @@ _Avoid_: Allowed host, whitelisted host
 **Unlisted host**:
 Any other external host. A request to it fails the scenario.
 _Avoid_: Unknown domain
+
+### Work planning
+
+**Spec**:
+A parent issue that describes a problem and its solution. Its work is in tickets.
+_Avoid_: Stage, epic
+
+**Ticket**:
+An issue that one person or agent can finish, usually in one pull request. A ticket can exist without a spec.
+_Avoid_: Task, story
