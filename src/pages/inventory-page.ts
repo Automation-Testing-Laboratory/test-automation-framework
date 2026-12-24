@@ -10,6 +10,7 @@ const toCents = (price: string) => {
 };
 
 export class InventoryPage {
+  readonly cartBadge: Locator;
   readonly prices: Locator;
   readonly products: Locator;
   readonly sortMenu: Locator;
@@ -17,6 +18,7 @@ export class InventoryPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.cartBadge = page.getByTestId("shopping-cart-badge");
     this.prices = page.getByTestId("inventory-item-price");
     this.products = page.getByTestId("inventory-item");
     this.sortMenu = page.getByTestId("product-sort-container");
@@ -24,6 +26,17 @@ export class InventoryPage {
 
   async sortByPriceLowToHigh() {
     await this.sortMenu.selectOption("lohi");
+  }
+
+  async addFirstProductToCart() {
+    await this.products
+      .first()
+      .getByRole("button", { name: "Add to cart" })
+      .click();
+  }
+
+  async removeFirstProductFromCart() {
+    await this.products.first().getByRole("button", { name: "Remove" }).click();
   }
 
   async readPricesInCents() {
