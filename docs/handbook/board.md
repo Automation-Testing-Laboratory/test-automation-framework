@@ -18,7 +18,7 @@ One GitHub Project tracks the work in this repository: what is planned, who is o
 
 - **Area** (single select): the part of the framework. `SUT`, `Framework`, `Scenarios`, `Network`, `Triage`, `CI`, `Docs`.
 - **Test type** (single select): the kind of test, so each stack can be filtered on its own. `Web (Playwright)`, `Mobile`, `API (functional)`, `Performance`, or `Shared` for work that serves every test type (CI tooling, docs). Mobile, API, and performance get their own tools; the tool is chosen in an ADR when that work starts. The options stay on the board before their work starts, so the plan is visible. Not called Layer, because layer means the code layers (`steps`, `flows`, `pages`).
-- **Priority** (single select): `Must` blocks a later stage or the merge gate, `Should` is core coverage, `Could` is the rest.
+- **Priority** (single select): `Must` blocks a later spec or the merge gate, `Should` is core coverage, `Could` is the rest.
 - Built-in, not duplicated: **Assignees**, **Labels**, **Parent issue**, **Sub-issues progress**, **Linked pull requests**.
 
 ## Labels
@@ -41,8 +41,8 @@ If you change a meaning here, change it in [triage-labels.md](../agents/triage-l
 - Add `Closes #<n>` when the pull request is ready for review, not while it is a draft: linking it moves the card to Review.
 - Every new issue is added to the board right after `gh issue create`, with Status, Area, Test type, and Priority set. No workflow sets Area, Test type, or Priority.
 - Area and Test type are independent: `Scenarios: checkout` is Area `Scenarios` with Test type `Web (Playwright)`, and its mobile counterpart keeps Area `Scenarios` with Test type `Mobile`.
-- A stage is one parent issue. Its work is in sub-issues, and the parent closes when they are all closed.
-- The card of a parent issue moves to In progress when work on its first sub-issue starts. The person or agent that starts the sub-issue moves both cards.
+- A spec is one parent issue. Its work is in tickets, which are its sub-issues. The spec closes when its tickets are closed and its criteria are checked.
+- The card of a spec moves to In progress when work on its first ticket starts. The person or agent that starts the ticket moves both cards.
 - **Issue titles:** `<Area>: <what changes>`, in English, for example `CI: smoke gate on pull requests`.
 - Pull request numbers and issue numbers share one sequence: `#1` is a pull request, `#2` is an issue.
 
@@ -77,7 +77,7 @@ gh project item-edit "${card[@]}" --field Priority --value "<priority>"
 
 To move a card, set `card` and run the `Status` line with the new column name.
 
-Make an issue a sub-issue of a stage:
+Make a ticket a sub-issue of a spec:
 
 ```bash
 gh issue edit <child> --parent <parent>

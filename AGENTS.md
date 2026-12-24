@@ -65,16 +65,22 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 Do these steps before you change a file:
 
 1. Read the assignees of the issue. If another person is assigned, stop and ask.
-2. Check for open blockers. If the command prints an issue, stop and ask.
+2. Check that the issue is a ticket, not a spec, and that it has a `ready-for-*` label. An agent starts only `ready-for-agent` tickets. If `subIssues` is not 0, the issue is a spec. If a check fails, stop and ask.
+
+   ```bash
+   gh issue view <n> --json labels,subIssues --jq '{labels: [.labels[].name], subIssues: .subIssues.totalCount}'
+   ```
+
+3. Check for open blockers. If the command prints an issue, stop and ask.
 
    ```bash
    gh issue view <n> --json blockedBy --jq '.blockedBy.nodes[] | select(.state == "OPEN") | "#\(.number) \(.title)"'
    ```
 
-3. Assign the issue to the GitHub account of the person you work for: `gh issue edit <n> --add-assignee @me`.
-4. Move the card to In progress. If the issue has a parent in Todo, move the card of the parent too. Use the commands in `docs/handbook/board.md`.
-5. Create a branch from the latest `origin/main`: `git fetch origin && git switch --no-track -c <branch> origin/main`. If the command fails, stop and ask.
-6. Use one branch for each issue.
+4. Assign the issue to the GitHub account of the person you work for: `gh issue edit <n> --add-assignee @me`.
+5. Move the card to In progress. If the ticket has a spec in Todo, move the card of the spec too. Use the commands in `docs/handbook/board.md`.
+6. Create a branch from the latest `origin/main`: `git fetch origin && git switch --no-track -c <branch> origin/main`. If the command fails, stop and ask.
+7. Use one branch for each ticket.
 
 ## Before a commit
 
