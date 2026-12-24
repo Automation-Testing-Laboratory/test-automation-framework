@@ -11,6 +11,12 @@ Given("the customer is on the login page", async function (this: E2eWorld) {
   await this.loginPage.open();
 });
 
+Given("the customer is logged in", async function (this: E2eWorld) {
+  await this.loginPage.open();
+  await this.loginPage.logIn(users.standard);
+  await expect(this.inventoryPage.products.first()).toBeVisible();
+});
+
 When(
   "the customer logs in as a standard user",
   async function (this: E2eWorld) {
