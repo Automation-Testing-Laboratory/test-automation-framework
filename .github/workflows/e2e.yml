@@ -1,11 +1,12 @@
 name: End-to-end tests
 
-# Runs scenarios against the application image that the caller built in the same run.
+# Runs scenarios against the application image. The caller must upload it as the
+# saucedemo-image artifact in the same run.
 on:
   workflow_call:
     inputs:
-      results:
-        description: Suffix of the artifact with the raw Allure results. Unique in one run.
+      results-suffix:
+        description: Suffix of the allure-results artifact. Unique in one run.
         required: true
         type: string
       tags:
@@ -50,6 +51,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: allure-results-${{ inputs.results }}
+          name: allure-results-${{ inputs.results-suffix }}
           path: allure-results
+          if-no-files-found: error
           retention-days: 14
