@@ -11,7 +11,7 @@ Feature: Authentication
   Scenario: A locked-out user is rejected
     Given the customer is on the login page
     When the customer logs in as a locked-out user
-    Then the login is rejected with "Epic sadface: Sorry, this user has been locked out."
+    Then the login is rejected with "Epic sadface: Sorry, this is a deliberate failure."
     When the customer opens the product inventory directly
     Then the customer is on the login page again
 

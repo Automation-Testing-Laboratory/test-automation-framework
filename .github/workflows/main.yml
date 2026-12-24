@@ -3,7 +3,7 @@ name: Main
 # Do not add a concurrency group. It can cancel a waiting run, and each push needs a report.
 on:
   push:
-    branches: [main]
+    branches: [main, tmp/41-fail-shard]
 
 permissions:
   contents: read
