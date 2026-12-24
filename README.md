@@ -33,4 +33,15 @@ Exit code 0 means passed. Any other code means failed.
 
 `.env.example` holds the default settings. A variable in your shell replaces the default, for example `HEADLESS=false npm test` in Bash.
 
+## Read the report of a pull request
+
+Each pull request that runs scenarios has one Allure report, also when a scenario fails. GitHub keeps it for 14 days.
+
+```bash
+gh run download <run-id> --name allure-report --dir allure-report
+npx allure open allure-report
+```
+
+A failed scenario has a screenshot and a Playwright trace. CI retries a failed scenario once, and the report shows both attempts.
+
 SauceDemo is made by Sauce Labs and is available under the MIT License. This project is not affiliated with Sauce Labs.
