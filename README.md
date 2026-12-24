@@ -33,9 +33,11 @@ Exit code 0 means passed. Any other code means failed.
 
 `.env.example` holds the default settings. A variable in your shell replaces the default, for example `HEADLESS=false npm test` in Bash.
 
-## Read the report of a pull request
+## Read a CI report
 
-Each pull request that runs scenarios has one Allure report, also when a scenario fails. GitHub keeps it for 14 days.
+Each pull request that runs scenarios has one Allure report, also when a scenario fails. Each push to `main` starts a full run in Chromium, which has a report too. GitHub keeps a report for 14 days.
+
+To find the run ID of the last push to `main`, run `gh run list --workflow main.yml --limit 1`.
 
 ```bash
 gh run download <run-id> --name allure-report --dir allure-report
