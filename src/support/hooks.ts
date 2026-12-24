@@ -7,13 +7,14 @@ import {
   After,
   AfterAll,
   AfterStep,
-  Before,
   BeforeAll,
+  BeforeStep,
   setDefaultTimeout,
   Status,
 } from "@cucumber/cucumber";
 import { chromium, firefox, selectors, webkit } from "@playwright/test";
 import { config } from "./config.ts";
+import type { ITestStepHookParameter } from "@cucumber/cucumber";
 import type { Browser } from "@playwright/test";
 
 import type { E2eWorld } from "./world.ts";
@@ -69,7 +70,11 @@ BeforeAll(async () => {
   });
 });
 
-Before({ name: "Open a browser context" }, async function (this: E2eWorld) {
+// Opens the context on the first step. Allure shows a failed Before hook as skipped.
+BeforeStep(async function (this: E2eWorld) {
+  if (this.context) {
+    return;
+  }
   if (!browser) {
     throw new Error("The browser did not start");
   }
@@ -94,8 +99,12 @@ Before({ name: "Open a browser context" }, async function (this: E2eWorld) {
 });
 
 // Allure ignores failed After hooks, but a failed AfterStep fails the step.
-AfterStep(async function (this: E2eWorld, { result }) {
-  if (result.status === Status.FAILED || this.unlistedHosts.size > 0) {
+AfterStep(async function (
+  this: E2eWorld,
+  // Cucumber gives no result when the BeforeStep hook fails.
+  { result }: Partial<ITestStepHookParameter>
+) {
+  if (result?.status === Status.FAILED || this.unlistedHosts.size > 0) {
     await attachEvidence(this);
   }
   failOnUnlistedHosts(this);
@@ -110,7 +119,7 @@ After(
         mediaType: "text/plain",
       });
     }
-    // The Before hook can fail before a context exists. Do not add a second error.
+    // The BeforeStep hook can fail before a context exists. Do not add a second error.
     await this.context?.close();
     // Catches a request that the application sent after the last step.
     if (result?.status === Status.PASSED) {

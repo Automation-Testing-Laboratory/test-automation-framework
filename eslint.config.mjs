@@ -12,6 +12,26 @@ export default [
   ...typeAware,
   ...playwright,
   {
+    // Use the same order as @typescript-eslint/member-ordering.
+    rules: {
+      "unicorn/consistent-class-member-order": [
+        "error",
+        {
+          order: [
+            "static-field",
+            "public-field",
+            "private-field",
+            "static-block",
+            "constructor",
+            "static-method",
+            "public-method",
+            "private-method",
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Cucumber needs `this`, top-level registration, and a browser per worker.
     files: ["src/steps/**/*.ts", "src/support/**/*.ts"],
     rules: {

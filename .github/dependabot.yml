@@ -1,0 +1,45 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build
+    groups:
+      lint:
+        patterns:
+          - "@eslint/*"
+          - "@typescript-eslint/*"
+          - "eslint*"
+          - globals
+          - "postcss-*"
+          - prettier
+          - "stylelint*"
+          - ultracite
+      # Both packages must have the same version.
+      playwright:
+        patterns:
+          - "@playwright/test"
+          - playwright
+      # A group without applies-to covers version updates only.
+      playwright-security:
+        applies-to: security-updates
+        patterns:
+          - "@playwright/test"
+          - playwright
+    ignore:
+      # typescript-eslint does not support TypeScript 7.
+      - dependency-name: typescript
+        versions: ["7.x"]
+      # The types must match the Node.js major version in .nvmrc.
+      # Newer types let TypeScript accept an API that does not exist at run time.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

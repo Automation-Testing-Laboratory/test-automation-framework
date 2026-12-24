@@ -13,8 +13,10 @@ export class InventoryPage {
   readonly prices: Locator;
   readonly products: Locator;
   readonly sortMenu: Locator;
+  private readonly page: Page;
 
   constructor(page: Page) {
+    this.page = page;
     this.prices = page.getByTestId("inventory-item-price");
     this.products = page.getByTestId("inventory-item");
     this.sortMenu = page.getByTestId("product-sort-container");
@@ -27,5 +29,9 @@ export class InventoryPage {
   async readPricesInCents() {
     const prices = await this.prices.allInnerTexts();
     return prices.map(toCents);
+  }
+
+  async open() {
+    await this.page.goto("/inventory.html");
   }
 }
