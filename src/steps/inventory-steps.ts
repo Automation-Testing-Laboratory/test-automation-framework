@@ -17,6 +17,8 @@ Then(
       const prices = await this.inventoryPage.readPricesInCents();
       // An empty or single-item list is always in order.
       expect(prices.length).toBeGreaterThan(1);
+      // A product without a price would not change the order.
+      expect(prices).toHaveLength(await this.inventoryPage.products.count());
       expect(prices).toEqual(prices.toSorted((a, b) => a - b));
     }).toPass({ timeout: 5000 });
   }
