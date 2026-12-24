@@ -57,7 +57,7 @@ jobs:
     needs: image
     uses: ./.github/workflows/e2e.yml
     with:
-      results: smoke
+      results-suffix: smoke
       tags: "@smoke"
 
   full:
@@ -70,12 +70,12 @@ jobs:
         shard: [1, 2]
     uses: ./.github/workflows/e2e.yml
     with:
-      results: full-${{ matrix.shard }}
-      shard: ${{ matrix.shard }}/2
+      results-suffix: full-${{ matrix.shard }}
+      shard: ${{ matrix.shard }}/${{ strategy.job-total }}
 
   report:
     name: Report
-    # Runs after a failed scenario too, but not when no scenario could run.
+    # Runs after a failed smoke gate or shard too, but not when the smoke gate was skipped.
     if: ${{ !cancelled() && (needs.smoke.result == 'success' || needs.smoke.result == 'failure') }}
     needs: [smoke, full]
     runs-on: ubuntu-latest
