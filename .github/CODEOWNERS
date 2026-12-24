@@ -1,3 +1,14 @@
-# GitHub configuration, which includes this file, and the rules for agents.
+# GitHub configuration, which includes this file.
 /.github/ @daniel-apm @Farizmln
+
+# Rules for agents, the agent documentation, and the handbook.
 /AGENTS.md @daniel-apm @Farizmln
+/docs/agents/ @daniel-apm @Farizmln
+/docs/handbook/ @daniel-apm @Farizmln
+
+# npm files, scripts, and Docker files that the CI workflow uses.
+/package.json @daniel-apm @Farizmln
+/package-lock.json @daniel-apm @Farizmln
+/scripts/ @daniel-apm @Farizmln
+/docker/ @daniel-apm @Farizmln
+/docker-compose.yml @daniel-apm @Farizmln
