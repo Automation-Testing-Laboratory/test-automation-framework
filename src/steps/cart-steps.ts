@@ -6,7 +6,7 @@ import type { E2eWorld } from "../support/world.ts";
 When(
   "the customer adds a product to the cart",
   async function (this: E2eWorld) {
-    await this.inventoryPage.addFirstProductToCart();
+    await this.inventoryPage.addProductToCart(0);
   }
 );
 
