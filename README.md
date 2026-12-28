@@ -84,7 +84,7 @@ flowchart TD
   fixtures["src/fixtures/<br/>test data, validated with Zod"] --> steps
   support["src/support/<br/>browser lifecycle, network rules, configuration"] --> steps
   pages --> app["SauceDemo in Docker"]
-  support -. "blocks requests to other hosts" .-> app
+  support -. "blocks requests<br/>to other hosts" .-> app
 ```
 
 Each layer has one reason to change. For example, a new locator changes only a file in `src/pages/`, and ESLint rejects a locator in a step or a flow. The rules of each layer are in [AGENTS.md](AGENTS.md#layers).
@@ -92,14 +92,17 @@ Each layer has one reason to change. For example, a new locator changes only a f
 ## Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph pr["Pull request"]
+    direction LR
     prGates["Quality gates"] --> prImage["Build the image"] --> prSmoke["Smoke"] --> prFull["Full run<br/>Chromium, 2 shards"] --> prReport["Report"] --> prStatus["Final status"]
   end
   subgraph main["Push to main"]
+    direction LR
     mainImage["Build the image"] --> mainFull["Full run<br/>Chromium, 2 shards"] --> mainReport["Report"]
   end
   subgraph nightly["Nightly or manual"]
+    direction LR
     nightlyImage["Build the image"] --> nightlyFull["Full run<br/>3 browsers, 2 shards each"] --> nightlyReport["Report with history"] --> nightlyDeploy["Deploy to GitHub Pages"]
   end
   pr ~~~ main ~~~ nightly
