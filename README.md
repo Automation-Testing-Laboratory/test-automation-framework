@@ -42,6 +42,8 @@ Install the browsers once:
 npx playwright install firefox webkit
 ```
 
+On Linux, these browsers can need more system packages. To install them too, run `npx playwright install --with-deps firefox webkit`.
+
 To use one browser, set `BROWSER` to `chromium`, `firefox`, or `webkit`, for example `BROWSER=firefox npm test` in Bash.
 
 To see all three browsers in one report, run:
