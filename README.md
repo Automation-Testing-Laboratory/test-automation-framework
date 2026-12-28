@@ -69,4 +69,116 @@ npx allure open allure-report
 
 A failed scenario has a screenshot and a Playwright trace. CI retries a failed scenario once, and the report shows both attempts.
 
+## Architecture
+
+```mermaid
+flowchart TD
+  features["features/<br/>business behaviour in Gherkin"] --> steps["src/steps/<br/>assertions"]
+  steps --> flows["src/flows/<br/>actions that cross pages"]
+  steps --> pages["src/pages/<br/>locators and actions of one page"]
+  flows --> pages
+  fixtures["src/fixtures/<br/>test data, validated with Zod"] --> steps
+  support["src/support/<br/>browser lifecycle, network rules, configuration"] --> steps
+  pages --> app["SauceDemo in Docker"]
+  support -. "blocks requests to other hosts" .-> app
+```
+
+Each layer has one reason to change. For example, a new locator changes only a file in `src/pages/`, and ESLint rejects a locator in a step or a flow. The rules of each layer are in [AGENTS.md](AGENTS.md#layers).
+
+## Decisions
+
+| Choice                                            | Alternative                                               | Reason                                                                                                         | Trade-off                                                                                              |
+| ------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Cucumber.js ([ADR-0001][adr-1])                   | `playwright-bdd`                                          | The runner is not tied to one browser tool, so API and mobile tests can use it later                           | We manage the browser lifecycle, traces, and screenshots                                               |
+| Pinned SauceDemo in Docker ([ADR-0002][adr-2])    | The live site                                             | The application cannot change between two runs                                                                 | We maintain a Dockerfile, and we do not see changes in the live site                                   |
+| One repository with one package                   | A monorepo with workspaces, or a repository per test type | Only web tests exist, so there is nothing to separate yet                                                      | Mobile, API, or performance tests can need a split, because they get their own tools                   |
+| Ultracite presets for ESLint, Prettier, Stylelint | A manual ESLint setup                                     | The presets give strict rules for TypeScript and Playwright, and we maintain only our own rules and exceptions | The plugins are extra packages, an update can change rules, and some rules must be off for Cucumber.js |
+
+[adr-1]: docs/adr/0001-cucumber-js-as-bdd-runner.md
+[adr-2]: docs/adr/0002-pinned-application-in-docker.md
+
+## Why these seven scenarios
+
+The scenarios cover the flows where a failure costs the most: access control and checkout first, then the steps that lead to an order.
+
+| Risk                                                  | Impact | Scenario        |
+| ----------------------------------------------------- | ------ | --------------- |
+| A customer cannot log in, so nothing else works       | High   | `AUTH-001`      |
+| A locked-out user gets in after the error message     | High   | `AUTH-002`      |
+| A wrong password is accepted                          | High   | `AUTH-003`      |
+| A customer cannot order, or the total does not add up | High   | `CHECKOUT-001`  |
+| An order is accepted without a name or a postal code  | High   | `CHECKOUT-002`  |
+| The cart badge does not match the cart                | Medium | `CART-001`      |
+| Products are in the wrong price order                 | Medium | `INVENTORY-001` |
+
+`AUTH-002` also opens the inventory directly, because the application sets the session cookie before it rejects the user.
+
+## Add a scenario
+
+This example adds a check of the product order by name.
+
+1. Write the behaviour in a feature file, without buttons, selectors, or URLs. Add one suite tag (`@smoke`, `@negative`, or `@regression`) and the next free ID. The feature tag is at the top of the file.
+
+   ```gherkin
+   # features/inventory.feature
+   @regression @id:INVENTORY-002
+   Scenario: Products are sorted by name from Z to A
+     Given the customer is logged in
+     When the customer sorts the products by name from Z to A
+     Then the first product is "Test.allTheThings() T-Shirt (Red)"
+   ```
+
+2. Run `npm run check`. It fails and names the scenario with undefined steps.
+3. Add the locators and actions to the page. Use `getByTestId` first, then `getByRole`. Use CSS only when neither is available. `getByTestId` reads the `data-test` attribute.
+
+   ```ts
+   // src/pages/inventory-page.ts, with the other fields
+   readonly names: Locator;
+
+   // in the constructor
+   this.names = page.getByTestId("inventory-item-name");
+
+   // with the other methods
+   async sortByNameZToA() {
+     await this.sortMenu.selectOption("za");
+   }
+   ```
+
+4. Add the steps. Use an `async function`, not an arrow function, because a step needs `this`. Put test data in `src/fixtures/`.
+
+   ```ts
+   // src/steps/inventory-steps.ts
+   When(
+     "the customer sorts the products by name from Z to A",
+     async function (this: E2eWorld) {
+       await this.inventoryPage.sortByNameZToA();
+     }
+   );
+
+   Then(
+     "the first product is {string}",
+     async function (this: E2eWorld, name: string) {
+       await expect(this.inventoryPage.names.first()).toHaveText(name);
+     }
+   );
+   ```
+
+5. Start the application with `docker compose up -d --wait`. Then run the scenario alone: `npm test -- --tags "@id:INVENTORY-002"`.
+6. Change the expected result to a wrong value and run it again. It must fail. Then undo the change.
+7. Run `npm test`, then `npm run check`. Both must pass.
+
+Add a flow in `src/flows/` only when two callers need the same actions across pages. A new feature tag also needs a change in `scripts/check-features.ts` and `GLOSSARY.md`.
+
+## Out of scope
+
+| Not included                                                            | Add it when                                                               |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Other SauceDemo users, product details, logout, and cart after a reload | A defect is found there, or a change to the pinned version affects it     |
+| API and performance tests                                               | The project tests an application with its own backend                     |
+| Mobile tests and mobile emulation                                       | The project tests a mobile application or a mobile layout                 |
+| Visual and accessibility tests                                          | The project tests an application whose design or access has rules to meet |
+| Branded browsers, such as Google Chrome and Microsoft Edge              | A user reports a failure that occurs only in a branded browser            |
+| SonarQube, paid services, and larger CI runners                         | The current checks miss a real problem, or the pipeline is too slow       |
+| AI agents, MCP configuration, and LLM calls in the tests                | An ADR accepts them                                                       |
+
 SauceDemo is made by Sauce Labs and is available under the MIT License. This project is not affiliated with Sauce Labs.
