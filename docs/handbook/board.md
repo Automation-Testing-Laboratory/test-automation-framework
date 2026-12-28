@@ -105,3 +105,5 @@ Built-in workflows cannot be configured through the API. Set once at the board â
 6. **Auto-add to project**: on, this repository, filter `is:issue is:open`. Area, Test type, and Priority still need setting by hand.
 7. **Auto-archive items**: on, filter `is:issue is:closed updated:<@today-30d`.
 8. Views: as listed in [Views](#views).
+
+Temporary line to check the code owner rule of #61.
