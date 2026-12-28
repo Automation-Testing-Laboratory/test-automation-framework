@@ -26,6 +26,12 @@ package.json @daniel-apm @Farizmln
 package.yaml @daniel-apm @Farizmln
 /tsconfig.json @daniel-apm @Farizmln
 
+# Ignore files of the quality gates. They can hide a file from a check.
+# The tools read them only in the root folder. Prettier also reads .gitignore.
+/.gitignore @daniel-apm @Farizmln
+/.prettierignore @daniel-apm @Farizmln
+/.stylelintignore @daniel-apm @Farizmln
+
 # Configuration of the test run and the Allure report. The test command reads .env.example.
 /cucumber.* @daniel-apm @Farizmln
 /allurerc.* @daniel-apm @Farizmln
