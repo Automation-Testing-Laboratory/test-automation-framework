@@ -22,6 +22,8 @@ export default defineConfig({
       name: "Product defect",
     },
   ],
+  // Without this rule, Allure shows the same scenario in two browsers as a retry.
+  dynamicEnvironments: { label: "browser" },
   historyLimit: 20,
   historyPath: "./history.jsonl",
   name: "SauceDemo E2E",

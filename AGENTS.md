@@ -10,6 +10,7 @@ These rules apply to every agent and every person who changes this repository. U
 | `npm run fix`                       | Fix lint and formatting problems                              |
 | `npm test`                          | Run every scenario                                            |
 | `npm run test:smoke`                | Run the `@smoke` scenarios                                    |
+| `npm run test:browsers`             | Run every scenario in Chromium, Firefox, and WebKit           |
 | `npm test -- --tags "@id:AUTH-001"` | Run one scenario by its ID                                    |
 | `npm run report`                    | Build the Allure report in `allure-report/`                   |
 

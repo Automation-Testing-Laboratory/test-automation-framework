@@ -1,11 +1,13 @@
 import { z } from "zod";
 
+export const browserNames = ["chromium", "firefox", "webkit"] as const;
+
 const schema = z.object({
   baseUrl: z
     .string({ error: "BASE_URL is required" })
     .min(1, "BASE_URL is required")
     .pipe(z.url({ error: "BASE_URL must be a URL", protocol: /^https?$/u })),
-  browser: z.enum(["chromium", "firefox", "webkit"], {
+  browser: z.enum(browserNames, {
     error: "BROWSER must be chromium, firefox, or webkit",
   }),
   headless: z.enum(["true", "false"], {

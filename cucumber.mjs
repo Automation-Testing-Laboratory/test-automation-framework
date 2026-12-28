@@ -5,6 +5,8 @@ export default {
     ["allure-cucumberjs/reporter", "reports/allure-formatter.log"],
   ],
   formatOptions: {
+    // The report uses this label to separate the browsers. See allurerc.mjs.
+    globalLabels: { browser: process.env.BROWSER },
     labels: [{ name: "id", pattern: [/^@id:(?<id>.+)$/u] }],
     resultsDir: "allure-results",
   },
