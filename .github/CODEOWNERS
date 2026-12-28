@@ -7,21 +7,28 @@
 /docs/handbook/ @daniel-apm @Farizmln
 
 # npm files, scripts, and Docker files that the CI workflow uses.
-/package.json @daniel-apm @Farizmln
 /package-lock.json @daniel-apm @Farizmln
 /scripts/ @daniel-apm @Farizmln
 /docker/ @daniel-apm @Farizmln
 /docker-compose.yml @daniel-apm @Farizmln
 
 # Configuration of the quality gates: lint, formatting, styles, and types.
-/eslint.config.mjs @daniel-apm @Farizmln
-/prettier.config.mjs @daniel-apm @Farizmln
-/stylelint.config.mjs @daniel-apm @Farizmln
+# ESLint, Prettier, and Stylelint accept many file names, and they also read them in subfolders.
+# A pattern without a slash at the start matches in every folder.
+eslint.config.* @daniel-apm @Farizmln
+prettier.config.* @daniel-apm @Farizmln
+.prettierrc* @daniel-apm @Farizmln
+.editorconfig @daniel-apm @Farizmln
+stylelint.config.* @daniel-apm @Farizmln
+.stylelintrc* @daniel-apm @Farizmln
+**/.config/stylelintrc* @daniel-apm @Farizmln
+package.json @daniel-apm @Farizmln
+package.yaml @daniel-apm @Farizmln
 /tsconfig.json @daniel-apm @Farizmln
 
 # Configuration of the test run and the Allure report. The test command reads .env.example.
-/cucumber.mjs @daniel-apm @Farizmln
-/allurerc.mjs @daniel-apm @Farizmln
+/cucumber.* @daniel-apm @Farizmln
+/allurerc.* @daniel-apm @Farizmln
 /.env.example @daniel-apm @Farizmln
 
 # npm settings and the Node.js version.
