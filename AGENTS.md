@@ -28,7 +28,7 @@ Exit code 0 means passed. Any other code means failed. The tests need the applic
 
 - Change a locator only in `src/pages/`. ESLint enforces this for steps and flows.
 - Prefer `getByTestId`, then `getByRole`. Use CSS only when neither is available.
-- Add an abstraction only when two callers need it. `src/flows/` does not exist until then.
+- Add an abstraction only when two callers need it.
 
 ## Scenarios
 

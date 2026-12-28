@@ -1,13 +1,5 @@
+import { toCents } from "./money.ts";
 import type { Locator, Page } from "@playwright/test";
-
-// Whole cents, because decimal money is not exact in floating point.
-const toCents = (price: string) => {
-  // Number("") is 0, so blank prices would look sorted.
-  if (!/^\$\d+(?:\.\d+)?$/u.test(price)) {
-    throw new Error(`Not a price: "${price}"`);
-  }
-  return Math.round(Number(price.slice(1)) * 100);
-};
 
 export class InventoryPage {
   readonly cartBadge: Locator;
@@ -28,11 +20,15 @@ export class InventoryPage {
     await this.sortMenu.selectOption("lohi");
   }
 
-  async addFirstProductToCart() {
+  async addProductToCart(index: number) {
     await this.products
-      .first()
+      .nth(index)
       .getByRole("button", { name: "Add to cart" })
       .click();
+  }
+
+  async openCart() {
+    await this.page.getByTestId("shopping-cart-link").click();
   }
 
   async removeFirstProductFromCart() {
