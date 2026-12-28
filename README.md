@@ -78,15 +78,15 @@ Each layer has one reason to change. For example, a new locator changes only a f
 
 The scenarios cover the flows where a failure costs the most: access control and checkout first, then the steps that lead to an order.
 
-| Risk                                                 | Impact | Scenario        |
-| ---------------------------------------------------- | ------ | --------------- |
-| A customer cannot log in, so nothing else works      | High   | `AUTH-001`      |
-| A locked-out user gets in after the error message    | High   | `AUTH-002`      |
-| A wrong password is accepted                         | High   | `AUTH-003`      |
-| A customer cannot order, or pays a wrong total       | High   | `CHECKOUT-001`  |
-| An order is accepted without a name or a postal code | High   | `CHECKOUT-002`  |
-| The cart badge does not match the cart               | Medium | `CART-001`      |
-| Products are in the wrong price order                | Medium | `INVENTORY-001` |
+| Risk                                                  | Impact | Scenario        |
+| ----------------------------------------------------- | ------ | --------------- |
+| A customer cannot log in, so nothing else works       | High   | `AUTH-001`      |
+| A locked-out user gets in after the error message     | High   | `AUTH-002`      |
+| A wrong password is accepted                          | High   | `AUTH-003`      |
+| A customer cannot order, or the total does not add up | High   | `CHECKOUT-001`  |
+| An order is accepted without a name or a postal code  | High   | `CHECKOUT-002`  |
+| The cart badge does not match the cart                | Medium | `CART-001`      |
+| Products are in the wrong price order                 | Medium | `INVENTORY-001` |
 
 `AUTH-002` also opens the inventory directly, because the application sets the session cookie before it rejects the user.
 
@@ -140,7 +140,7 @@ This example adds a check of the product order by name.
    );
    ```
 
-5. Run the scenario alone: `npm test -- --tags "@id:INVENTORY-002"`.
+5. Start the application with `docker compose up -d --wait`. Then run the scenario alone: `npm test -- --tags "@id:INVENTORY-002"`.
 6. Change the expected result to a wrong value and run it again. It must fail. Then undo the change.
 7. Run `npm test`, then `npm run check`. Both must pass.
 
@@ -150,11 +150,11 @@ Add a flow in `src/flows/` only when two callers need the same actions across pa
 
 | Not included                                                            | Add it when                                                               |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Other SauceDemo users, product details, logout, and cart after a reload | A failure there would block an order or open access                       |
+| Other SauceDemo users, product details, logout, and cart after a reload | A defect is found there, or a change to the pinned version affects it     |
 | API and performance tests                                               | The project tests an application with its own backend                     |
 | Mobile tests and mobile emulation                                       | The project tests a mobile application or a mobile layout                 |
 | Visual and accessibility tests                                          | The project tests an application whose design or access has rules to meet |
-| Branded browsers, such as Google Chrome and Microsoft Edge              | A failure appears there and not in Chromium, Firefox, or WebKit           |
+| Branded browsers, such as Google Chrome and Microsoft Edge              | A user reports a failure that occurs only in a branded browser            |
 | SonarQube, paid services, and larger CI runners                         | The current checks miss a real problem, or the pipeline is too slow       |
 | AI agents, MCP configuration, and LLM calls in the tests                | An ADR accepts them                                                       |
 
