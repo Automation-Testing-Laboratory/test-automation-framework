@@ -1,5 +1,9 @@
 # Test Automation Framework
 
+[![Main](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/workflows/main.yml) [![Nightly](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/workflows/nightly.yml)
+
+**[Open the public report](https://automation-testing-laboratory.github.io/test-automation-framework/)**: the last nightly full run in Chromium, Firefox, and WebKit, with the history of earlier nightly runs.
+
 End-to-end UI tests for [SauceDemo](https://github.com/saucelabs/sample-app-web), built with TypeScript, Playwright, and Cucumber.js.
 
 This repository is under construction. Planned work and its status are on the [project board](https://github.com/orgs/Automation-Testing-Laboratory/projects/1); [docs/handbook/board.md](docs/handbook/board.md) explains how it works.
@@ -85,6 +89,27 @@ flowchart TD
 
 Each layer has one reason to change. For example, a new locator changes only a file in `src/pages/`, and ESLint rejects a locator in a step or a flow. The rules of each layer are in [AGENTS.md](AGENTS.md#layers).
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  subgraph pr["Pull request"]
+    prGates["Quality gates"] --> prImage["Build the image"] --> prSmoke["Smoke"] --> prFull["Full run<br/>Chromium, 2 shards"] --> prReport["Report"] --> prStatus["Final status"]
+  end
+  subgraph main["Push to main"]
+    mainImage["Build the image"] --> mainFull["Full run<br/>Chromium, 2 shards"] --> mainReport["Report"]
+  end
+  subgraph nightly["Nightly or manual"]
+    nightlyImage["Build the image"] --> nightlyFull["Full run<br/>3 browsers, 2 shards each"] --> nightlyReport["Report with history"] --> nightlyDeploy["Deploy to GitHub Pages"]
+  end
+  pr ~~~ main ~~~ nightly
+```
+
+- Each workflow builds the application image once, and all its test jobs use that image.
+- On a pull request, the full run starts only after the smoke scenarios pass. If one of the two runs fails, the report is still built, and the final status is red.
+- Only the nightly workflow publishes the public report. A red full run is published too, and its workflow stays red.
+- If a nightly test job ran no scenario, the workflow is red and the public report does not change. Without this rule, a report without one browser could look green.
+
 ## Decisions
 
 | Choice                                            | Alternative                                               | Reason                                                                                                         | Trade-off                                                                                              |
@@ -169,6 +194,15 @@ This example adds a check of the product order by name.
 
 Add a flow in `src/flows/` only when two callers need the same actions across pages. A new feature tag also needs a change in `scripts/check-features.ts` and `GLOSSARY.md`.
 
+## PoC and company
+
+This project is a proof of concept (PoC) with a third-party application. In a company, the tests usually check an application that changes each day. The layers and the scenarios can stay the same, but two parts of the pipeline change.
+
+| Question                  | This PoC                                                                      | In a company                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Who builds the image?     | This repository builds it from a pinned commit of SauceDemo                   | The pipeline of the application builds it once and pushes it to a registry. The tests pull it |
+| What triggers a full run? | A pull request or a push to `main` in this repository, and a nightly schedule | A new version of the application, a change to the tests, and a nightly schedule               |
+
 ## Out of scope
 
 | Not included                                                            | Add it when                                                               |
@@ -180,5 +214,11 @@ Add a flow in `src/flows/` only when two callers need the same actions across pa
 | Branded browsers, such as Google Chrome and Microsoft Edge              | A user reports a failure that occurs only in a branded browser            |
 | SonarQube, paid services, and larger CI runners                         | The current checks miss a real problem, or the pipeline is too slow       |
 | AI agents, MCP configuration, and LLM calls in the tests                | An ADR accepts them                                                       |
+
+## Limits
+
+- Two shards prove the design, but this suite does not need them. In [one full run on `main`](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/runs/52237634231), the scenarios took 3 and 4 seconds of jobs that took 46 and 64 seconds. The rest is setup.
+- SauceDemo has no backend API. The tests cannot prepare data or check a result through an API, so each scenario uses only the user interface.
+- GitHub disables scheduled workflows in a public repository after 60 days without activity. The nightly run then stops until a person enables it again.
 
 SauceDemo is made by Sauce Labs and is available under the MIT License. This project is not affiliated with Sauce Labs.
