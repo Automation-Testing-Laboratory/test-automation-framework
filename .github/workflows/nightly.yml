@@ -38,3 +38,7 @@ jobs:
     uses: ./.github/workflows/report.yml
     with:
       results-pattern: full-*
+      required-results: >-
+        full-chromium-1 full-chromium-2
+        full-firefox-1 full-firefox-2
+        full-webkit-1 full-webkit-2
