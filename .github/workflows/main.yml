@@ -1,0 +1,36 @@
+name: Main
+
+# Do not add a concurrency group. It can cancel a waiting run, and each push needs a report.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Application image
+    uses: ./.github/workflows/image.yml
+
+  full:
+    name: Full run, shard ${{ matrix.shard }}
+    needs: image
+    strategy:
+      # A failed shard must not hide the results of the other shard.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    uses: ./.github/workflows/e2e.yml
+    with:
+      results-suffix: full-${{ matrix.shard }}
+      shard: ${{ matrix.shard }}/${{ strategy.job-total }}
+
+  report:
+    name: Report
+    # Runs after a failed shard too, but not when the full run was skipped.
+    if: ${{ !cancelled() && (needs.full.result == 'success' || needs.full.result == 'failure') }}
+    needs: full
+    uses: ./.github/workflows/report.yml
+    with:
+      results-pattern: full-*
