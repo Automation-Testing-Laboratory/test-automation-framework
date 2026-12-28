@@ -12,3 +12,22 @@
 /scripts/ @daniel-apm @Farizmln
 /docker/ @daniel-apm @Farizmln
 /docker-compose.yml @daniel-apm @Farizmln
+
+# Configuration of the quality gates: lint, formatting, styles, and types.
+/eslint.config.mjs @daniel-apm @Farizmln
+/prettier.config.mjs @daniel-apm @Farizmln
+/stylelint.config.mjs @daniel-apm @Farizmln
+/tsconfig.json @daniel-apm @Farizmln
+
+# Configuration of the test run and the Allure report. The test command reads .env.example.
+/cucumber.mjs @daniel-apm @Farizmln
+/allurerc.mjs @daniel-apm @Farizmln
+/.env.example @daniel-apm @Farizmln
+
+# npm settings and the Node.js version.
+/.npmrc @daniel-apm @Farizmln
+/.nvmrc @daniel-apm @Farizmln
+
+# Glossary and ADRs.
+/GLOSSARY.md @daniel-apm @Farizmln
+/docs/adr/ @daniel-apm @Farizmln
