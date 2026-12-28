@@ -26,12 +26,33 @@ The application runs at http://127.0.0.1:3000. To stop it, run `docker compose d
 | `npm run fix`                       | Fix lint and formatting problems                              |
 | `npm test`                          | Run every scenario                                            |
 | `npm run test:smoke`                | Run the `@smoke` scenarios                                    |
+| `npm run test:browsers`             | Run every scenario in Chromium, Firefox, and WebKit           |
 | `npm test -- --tags "@id:AUTH-001"` | Run one scenario by its ID                                    |
 | `npm run report`                    | Build the Allure report. Open it with `npx allure open`       |
 
 Exit code 0 means passed. Any other code means failed.
 
 `.env.example` holds the default settings. A variable in your shell replaces the default, for example `HEADLESS=false npm test` in Bash.
+
+## Run the tests in other browsers
+
+Install the browsers once:
+
+```bash
+npx playwright install firefox webkit
+```
+
+To use one browser, set `BROWSER` to `chromium`, `firefox`, or `webkit`, for example `BROWSER=firefox npm test` in Bash.
+
+To see all three browsers in one report, run:
+
+```bash
+npm run test:browsers
+npm run report
+npx allure open
+```
+
+The report shows each browser as a separate environment. `npm test` deletes the results of the previous run, so three separate `npm test` runs do not give one report.
 
 ## Read a CI report
 
