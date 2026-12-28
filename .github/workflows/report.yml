@@ -1,7 +1,8 @@
 name: Report
 
 # Builds one Allure report from the results of the same run and uploads it as
-# the allure-report artifact.
+# the allure-report artifact. With a site URL, it also prepares the GitHub Pages
+# artifact, with history. It never deploys.
 on:
   workflow_call:
     inputs:
@@ -11,6 +12,10 @@ on:
         type: string
       required-results:
         description: Results that must have at least one scenario, separated by spaces. Each one is the part of the artifact name after allure-results-.
+        default: ""
+        type: string
+      site-url:
+        description: URL of the public report, without a slash at the end. Leave it empty to publish nothing.
         default: ""
         type: string
 
@@ -38,6 +43,19 @@ jobs:
           pattern: allure-results-${{ inputs.results-pattern }}
           path: allure-results
           merge-multiple: true
+      - name: Download the history
+        if: inputs.site-url != ''
+        env:
+          # The query avoids an old copy from the Pages cache.
+          HISTORY_URL: ${{ inputs.site-url }}/history.jsonl?run=${{ github.run_id }}-${{ github.run_attempt }}
+        # Only a 404 can start a new history. Any other error must not overwrite the old one.
+        run: |
+          code=$(curl --silent --show-error --location --retry 3 --output history.jsonl --write-out '%{http_code}' "$HISTORY_URL")
+          case "$code" in
+            200) echo "Found $(wc -l < history.jsonl) earlier runs" ;;
+            404) rm -f history.jsonl; echo "No history yet" ;;
+            *) echo "::error::The history download returned HTTP $code"; exit 1 ;;
+          esac
       - run: npm run report
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -75,3 +93,10 @@ jobs:
             echo "::error::No scenario ran in: ${missing[*]}"
             exit 1
           fi
+      - name: Add the history to the site
+        if: inputs.site-url != ''
+        run: cp history.jsonl allure-report/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: inputs.site-url != ''
+        with:
+          path: allure-report

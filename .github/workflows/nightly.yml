@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Two runs must not overlap between the history download and the deploy, or one entry is lost.
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
 jobs:
   image:
     name: Application image
@@ -42,3 +47,21 @@ jobs:
         full-chromium-1 full-chromium-2
         full-firefox-1 full-firefox-2
         full-webkit-1 full-webkit-2
+      site-url: https://automation-testing-laboratory.github.io/test-automation-framework
+
+  deploy:
+    name: Deploy
+    # A red full run is published too. The site does not change without a complete report.
+    if: ${{ !cancelled() && needs.report.result == 'success' && github.ref == 'refs/heads/main' }}
+    needs: report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
