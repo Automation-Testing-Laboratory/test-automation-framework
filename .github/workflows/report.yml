@@ -10,14 +10,14 @@ on:
         description: Glob for the part of the artifact name after allure-results-.
         required: true
         type: string
+      required-results:
+        description: Results that must have at least one scenario, separated by spaces. Each one is the part of the artifact name after allure-results-.
+        default: ""
+        type: string
       site-url:
         description: URL of the public report, without a slash at the end. Leave it empty to publish nothing.
         default: ""
         type: string
-      results-count:
-        description: Number of result artifacts that a public report needs.
-        default: 0
-        type: number
 
 permissions:
   contents: read
@@ -63,20 +63,34 @@ jobs:
           path: allure-report
           if-no-files-found: error
           retention-days: 14
+      # The download above merges the artifacts, so the names are lost there.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: inputs.site-url != ''
+        if: inputs.required-results != ''
         with:
           pattern: allure-results-${{ inputs.results-pattern }}
           path: ${{ runner.temp }}/results
-      # A browser that did not start has no results, so the report would look green.
-      - name: Require results from every job
-        if: inputs.site-url != ''
+      # A browser that does not start runs no scenario, so the report can look green without it.
+      - name: Require scenarios from each job
+        if: inputs.required-results != ''
         env:
-          EXPECTED: ${{ inputs.results-count }}
+          REQUIRED: ${{ inputs.required-results }}
         run: |
-          found=$(find "$RUNNER_TEMP/results" -mindepth 1 -maxdepth 1 -type d | wc -l)
-          if [ "$found" -ne "$EXPECTED" ]; then
-            echo "::error::Found results from $found of $EXPECTED jobs. The public report does not change."
+          missing=()
+          for name in $REQUIRED; do
+            # The artifact can exist without a scenario. It then has only *-globals.json files.
+            if ! compgen -G "$RUNNER_TEMP/results/allure-results-$name/*-result.json" > /dev/null; then
+              missing+=("$name")
+            fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            {
+              echo "### The report is not complete"
+              echo
+              echo "These jobs ran no scenario, so the report does not show them:"
+              echo
+              printf -- '- %s\n' "${missing[@]}"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::No scenario ran in: ${missing[*]}"
             exit 1
           fi
       - name: Add the history to the site
