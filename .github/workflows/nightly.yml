@@ -1,0 +1,44 @@
+name: Nightly
+
+on:
+  schedule:
+    # 02:17 WIB. GitHub reads this time as UTC.
+    - cron: "17 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Application image
+    uses: ./.github/workflows/image.yml
+
+  full:
+    name: Full run, ${{ matrix.browser }}, shard ${{ matrix.shard }}
+    needs: image
+    strategy:
+      # A failure in one browser must not hide the results of the others.
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        shard: [1, 2]
+    uses: ./.github/workflows/e2e.yml
+    with:
+      browser: ${{ matrix.browser }}
+      results-suffix: full-${{ matrix.browser }}-${{ matrix.shard }}
+      # Do not use strategy.job-total here. It also counts the browsers.
+      shard: ${{ matrix.shard }}/2
+
+  report:
+    name: Report
+    # Runs after a failed job too, but not when the full run was skipped.
+    if: ${{ !cancelled() && (needs.full.result == 'success' || needs.full.result == 'failure') }}
+    needs: full
+    uses: ./.github/workflows/report.yml
+    with:
+      results-pattern: full-*
+      required-results: >-
+        full-chromium-1 full-chromium-2
+        full-firefox-1 full-firefox-2
+        full-webkit-1 full-webkit-2
