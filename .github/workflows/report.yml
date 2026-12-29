@@ -18,6 +18,10 @@ on:
         description: URL of the public report, without a slash at the end. Leave it empty to publish nothing.
         default: ""
         type: string
+    outputs:
+      pages-artifact:
+        description: Name of the GitHub Pages artifact. Use it only with a site URL.
+        value: ${{ jobs.report.outputs.pages-artifact }}
 
 permissions:
   contents: read
@@ -29,6 +33,11 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # A re-run keeps the artifacts of earlier attempts, and deploy-pages rejects two with the same name.
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+    outputs:
+      pages-artifact: ${{ env.PAGES_ARTIFACT }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,4 +108,5 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: inputs.site-url != ''
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: allure-report
