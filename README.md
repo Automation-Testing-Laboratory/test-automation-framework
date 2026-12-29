@@ -110,7 +110,7 @@ flowchart TB
 
 - Each workflow builds the application image once, and all its test jobs use that image.
 - On a pull request, the full run starts only after the smoke scenarios pass. If one of the two runs fails, the report is still built, and the final status is red.
-- Only the nightly workflow publishes the public report. A red full run is published too, and its workflow stays red.
+- Only the nightly workflow publishes the public report, and only from `main`. A red full run is published too, and its workflow stays red.
 - If a nightly test job ran no scenario, the workflow is red and the public report does not change. Without this rule, a report without one browser could look green.
 
 ## Decisions
@@ -201,10 +201,10 @@ Add a flow in `src/flows/` only when two callers need the same actions across pa
 
 This project is a proof of concept (PoC) with a third-party application. In a company, the tests usually check an application that changes each day. The layers and the scenarios can stay the same, but two parts of the pipeline change.
 
-| Question                  | This PoC                                                                      | In a company                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Who builds the image?     | This repository builds it from a pinned commit of SauceDemo                   | The pipeline of the application builds it once and pushes it to a registry. The tests pull it |
-| What triggers a full run? | A pull request or a push to `main` in this repository, and a nightly schedule | A new version of the application, a change to the tests, and a nightly schedule               |
+| Question                  | This PoC                                                                                      | In a company                                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Who builds the image?     | This repository builds it from a pinned commit of SauceDemo                                   | The pipeline of the application builds it once and pushes it to a registry. The tests pull it |
+| What triggers a full run? | A pull request or a push to `main` in this repository, a nightly schedule, and a manual start | A new version of the application, a change to the tests, and a nightly schedule               |
 
 ## Out of scope
 
