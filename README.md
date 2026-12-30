@@ -62,7 +62,7 @@ The report shows each browser as a separate environment. `npm test` deletes the 
 
 ## Read a CI report
 
-Each pull request that runs scenarios has one Allure report, also when a scenario fails. Each push to `main` starts a full run in Chromium, which has a report too. Each night at 02:17 WIB (19:17 UTC), a full run in Chromium, Firefox, and WebKit gives one report. GitHub keeps a report for 14 days.
+Each pull request that runs scenarios has one Allure report, also when a scenario fails. Each push to `main` starts a full run in Chromium, which has a report too. Each night, a full run in Chromium, Firefox, and WebKit gives one report. The planned time is 02:17 WIB (19:17 UTC), but [the run can start late](#limits). GitHub keeps a report for 14 days.
 
 To find the run ID of the last push to `main`, run `gh run list --workflow main.yml --limit 1`. For the last nightly run, use `nightly.yml`.
 
