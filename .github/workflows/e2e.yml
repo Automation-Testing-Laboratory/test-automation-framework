@@ -62,4 +62,6 @@ jobs:
           name: allure-results-${{ inputs.results-suffix }}
           path: allure-results
           if-no-files-found: error
+          # A re-run keeps the old artifact, and the report could then use the old results.
+          overwrite: true
           retention-days: 14
