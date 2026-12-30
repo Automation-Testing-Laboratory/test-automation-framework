@@ -62,7 +62,7 @@ The report shows each browser as a separate environment. `npm test` deletes the 
 
 ## Read a CI report
 
-Each pull request that runs scenarios has one Allure report, also when a scenario fails. Each push to `main` starts a full run in Chromium, which has a report too. Each night at 02:17 WIB (19:17 UTC), a full run in Chromium, Firefox, and WebKit gives one report. GitHub keeps a report for 14 days.
+Each pull request that runs scenarios has one Allure report, also when a scenario fails. Each push to `main` starts a full run in Chromium, which has a report too. Each night, a full run in Chromium, Firefox, and WebKit gives one report. The planned time is 02:17 WIB (19:17 UTC), but [the run can start late](#limits). GitHub keeps a report for 14 days.
 
 To find the run ID of the last push to `main`, run `gh run list --workflow main.yml --limit 1`. For the last nightly run, use `nightly.yml`.
 
@@ -222,6 +222,7 @@ This project is a proof of concept (PoC) with a third-party application. In a co
 
 - Two shards prove the design, but this suite does not need them. In [one full run on `main`](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/runs/52237634231), the scenarios took 3 and 4 seconds of jobs that took 46 and 64 seconds. The rest is setup.
 - SauceDemo has no backend API. The tests cannot prepare data or check a result through an API, so each scenario uses only the user interface.
+- GitHub can start a scheduled workflow late. [The first scheduled nightly run](https://github.com/Automation-Testing-Laboratory/test-automation-framework/actions/runs/52432870646) started at 09:24 WIB, about 7 hours after the planned time.
 - GitHub disables scheduled workflows in a public repository after 60 days without activity. The nightly run then stops until a person enables it again.
 
 SauceDemo is made by Sauce Labs and is available under the MIT License. This project is not affiliated with Sauce Labs.
